@@ -36,3 +36,21 @@ Create these in Sprint 5, attach relevant commit links, add labels and move to t
 
 ## Final checklist
 Verify local application and database connection, complete testing, review assumptions with client, update Trello statuses and push code/documentation to GitHub. Submit public repository URL. No final deployment or complete historical digitization is required in Sprint 5.
+
+## Sprint 5 Testing Results
+
+| Test | Result |
+|---|---|
+| Database creation | Passed |
+| Database connection | Passed |
+| Website runs locally | Passed |
+| Valid bird record submission | Passed |
+| Record stored in MySQL | Passed |
+| Missing required fields rejected | Passed |
+| Invalid measurements rejected | Passed |
+| 2024 record submission rejected | Passed |
+| 2024 displayed as No Data Collected | Passed |
+
+The initial MAPS prototype successfully connects to the MySQL database, saves bird records, and rejects invalid information. The historical year 2024 is correctly represented as no data collected.
+
+The GitHub repository and Trello board have also been updated for Sprint 5.
