@@ -37,20 +37,24 @@ Create these in Sprint 5, attach relevant commit links, add labels and move to t
 ## Final checklist
 Verify local application and database connection, complete testing, review assumptions with client, update Trello statuses and push code/documentation to GitHub. Submit public repository URL. No final deployment or complete historical digitization is required in Sprint 5.
 
-## Sprint 5 Testing Results
+
+## Sprint 6 Testing Results
 
 | Test | Result |
 |---|---|
-| Database creation | Passed |
-| Database connection | Passed |
-| Website runs locally | Passed |
-| Valid bird record submission | Passed |
-| Record stored in MySQL | Passed |
-| Missing required fields rejected | Passed |
-| Invalid measurements rejected | Passed |
-| 2024 record submission rejected | Passed |
-| 2024 displayed as No Data Collected | Passed |
+| View individual bird records | Passed |
+| Edit and update records | Passed |
+| Filter by year, species, and net | Passed |
+| Clear search filters | Passed |
+| Missing required fields | Passed |
+| Invalid measurements | Passed |
+| Band-size and status options | Passed |
+| 2024 historical year display | Passed |
+| Database error handling | Passed |
+| Data persistence after refreshing | Passed |
+| Responsive design | Passed |
+| Keyboard navigation | Passed |
 
-The initial MAPS prototype successfully connects to the MySQL database, saves bird records, and rejects invalid information. The historical year 2024 is correctly represented as no data collected.
+The MAPS application successfully allows users to view, edit, and search existing bird records. Updated records are saved in the MySQL database.
 
-The GitHub repository and Trello board have also been updated for Sprint 5.
+The supplied band-size and status options are available, but their scientific rules still require client confirmation.
