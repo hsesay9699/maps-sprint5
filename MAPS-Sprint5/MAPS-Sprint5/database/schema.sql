@@ -9,3 +9,18 @@ CREATE TABLE species (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(100) NOT N
 CREATE TABLE band_sizes (code VARCHAR(20) PRIMARY KEY);
 -- Populate band_sizes only with client-approved codes; no scientific values are assumed.
 CREATE TABLE birds (id INT AUTO_INCREMENT PRIMARY KEY, day_id INT NOT NULL, net_id TINYINT NOT NULL, species_id INT NOT NULL, capture_time TIME NOT NULL, band_number VARCHAR(50), band_size VARCHAR(20), age VARCHAR(30), sex VARCHAR(30), weight_g DECIMAL(10,3) CHECK(weight_g>0), wing_mm DECIMAL(10,3) CHECK(wing_mm>0), created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, FOREIGN KEY(day_id) REFERENCES collection_days(id), FOREIGN KEY(net_id) REFERENCES nets(id), FOREIGN KEY(species_id) REFERENCES species(id), FOREIGN KEY(band_size) REFERENCES band_sizes(code));
+
+
+-- Sprint 6 band-size and status values
+INSERT IGNORE INTO band_sizes (code)
+VALUES
+('0'),
+('0A'),
+('1'),
+('1A'),
+('1A (ss)'),
+('1B'),
+('2'),
+('3'),
+('R'),
+('U');
