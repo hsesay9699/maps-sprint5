@@ -1,42 +1,116 @@
-# MAPS — Sprint 5 working prototype
 
-A local PHP/MySQL application for entering and viewing individual bird captures. Supports 13 nets, eight collection-day slots per season, and historical years 2016–2026, explicitly distinguishing 2024 as no data collected. No actual historical records are bundled.
+# MAPS Bird Data Management System
 
-## Setup in Windows / VS Code
-1. Install XAMPP (PHP 8 and a supported MySQL/MariaDB version) and VS Code. Start MySQL from the XAMPP Control Panel. Start Apache if you need phpMyAdmin.
-2. Extract this folder and open it using VS Code > File > Open Folder. You may keep it outside htdocs.
-3. Open http://localhost/phpmyadmin and import `database/schema.sql` into a fresh database. The script creates `maps`. Do not rerun it against an existing project database without reviewing migrations.
-4. Create a local database user with SELECT, INSERT and UPDATE privileges on maps.*. In phpMyAdmin's SQL tab as an administrator, run the following, replacing the example password with your own strong local password:
-   ```sql
-   CREATE USER 'maps_app'@'localhost' IDENTIFIED BY 'REPLACE_WITH_LOCAL_PASSWORD';
-   GRANT SELECT, INSERT, UPDATE ON maps.* TO 'maps_app'@'localhost';
-   ```
-5. Copy `src/config.example.php` to `src/config.local.php`. Enter the matching local credentials. This file is ignored by Git. Alternatively set DB_HOST, DB_NAME, DB_USER and DB_PASSWORD environment variables. If connecting locally fails, verify the MySQL port and account host configuration.
-6. In the VS Code terminal (PowerShell), run `& 'C:\xampp\php\php.exe' -S localhost:8000 -t public` from the project root (adjust path if needed). On systems with PHP in PATH use `php -S localhost:8000 -t public`. The PDO MySQL driver must be enabled. Open http://localhost:8000 . Keep terminal running during testing.
-7. Enter a synthetic example: date 2026-05-20, time 08:30, day 1, net 3, species American Robin. Optional fields may be blank. These values are demonstration data, not historical observations. Save, verify the record and refresh. Use year filters to inspect 2024 and 2026.
+## Project Overview
 
-## Project structure
-- `public/`: form, request processing, record display and CSS. Only this directory should be exposed by the web server.
-- `src/`: PDO configuration and server-side validation.
-- `database/schema.sql`: relational schema and station lookup values.
-- `docs/`: decision matrix, assumptions, Trello and test plan.
-- `tests/`: standalone validation tests.
+The MAPS Bird Data Management System is a PHP and MySQL application developed to support bird monitoring and data management for the Ohio Department of Natural Resources (ODNR).
 
-## Dependencies and deployment
-PHP 8+, PDO MySQL, MySQL 8.0.16+ or a compatible MariaDB 10.11+ server. No Composer packages or JavaScript dependencies. For future hosting select a maintained PHP/MySQL provider with HTTPS, backups, restricted database permissions, secret configuration, access control and logging. Do not publicly deploy this prototype before authentication/authorization and security review. Public source repository does not mean public client records.
+The application allows users to enter, view, edit, and search bird records. It supports 13 nets, eight collection days per season, and historical years from 2016 through 2026. The year 2024 is represented as no data collected rather than zero birds.
 
-## GitHub submission
-Create an empty PUBLIC repository named maps-sprint5 (do not initialize with a README). In the VS Code terminal run:
-```sh
-git init
-git add .gitignore README.md docs/Technology-Matrix.md docs/Assumptions.md
-git commit -m "Document technology decisions and setup"
-git add database src
-git commit -m "Implement relational schema and server validation"
-git add public tests docs
-git commit -m "Add capture form, record listing and test plan"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/maps-sprint5.git
-git push -u origin main
+## Technologies Used
+
+- HTML
+- CSS
+- PHP
+- MySQL
+- XAMPP
+- Visual Studio Code
+- GitHub
+- Trello
+
+## Sprint 5 - Working Prototype
+
+- Created a relational MySQL database.
+- Developed a working bird entry form.
+- Connected the website to the database.
+- Implemented initial data validation.
+- Supported 13 nets and eight collection days.
+- Implemented historical year filtering.
+- Created the technology decision matrix.
+
+## Sprint 6 - Core Feature Development
+
+- Added individual bird record viewing.
+- Implemented editing and updating existing records.
+- Added search filters for year, species, and net.
+- Updated band-size and status options.
+- Improved validation and error handling.
+- Tested record submission and data persistence.
+
+## Setup Instructions
+
+1. Install XAMPP and Visual Studio Code.
+2. Start Apache and MySQL in XAMPP.
+3. Open the MAPS-Sprint5 project folder in Visual Studio Code.
+4. For a new installation, open http://localhost/phpmyadmin and import database/schema.sql.
+5. Create a restricted local database account with SELECT, INSERT, and UPDATE permissions on the maps database.
+6. Copy src/config.example.php to src/config.local.php and configure the local database credentials.
+7. Open the Visual Studio Code terminal from the project folder.
+8. Run the following PowerShell command:
+
+```powershell
+& 'C:\xampp\php\php.exe' -S localhost:8000 -t public
 ```
-Replace YOUR-USERNAME with your account. These are suggested staging steps; continue to commit real changes as you develop and test. Verify that local credentials and client data are not visible. If Git asks for identity, configure your own name and email. Submit the repository URL and update Trello. Do not claim tests or tasks completed until verified.
+
+9. Open http://localhost:8000 in a web browser.
+
+Do not reimport the initial database schema over an existing database without reviewing the changes.
+
+## Project Structure
+
+- database/ - Database schema and table definitions.
+- docs/ - Technology decisions, assumptions, and testing documentation.
+- public/ - Website interface and application functionality.
+- src/ - Database connection and server-side validation.
+- tests/ - Application validation tests.
+- .gitignore - Excludes private configuration files from Git.
+
+## Testing
+
+The application was tested for the following:
+
+- Successful bird record submission.
+- Viewing existing bird records.
+- Editing and updating records.
+- Searching by year, species, and net.
+- Missing required fields.
+- Invalid measurements.
+- Database connectivity.
+- Database error handling.
+- Data persistence after refreshing.
+- Responsive design and keyboard navigation.
+- Correct representation of 2024 as no data collected.
+
+## Security
+
+The application uses parameterized SQL queries and server-side validation to improve data security.
+
+Local database credentials must remain in config.local.php and must not be uploaded to GitHub.
+
+Permanent deletion is not implemented to protect historical research records. Users can correct existing records through the Edit feature.
+
+The application is currently intended for local development and testing. Authentication, authorization, and a security review are needed before public deployment.
+
+## Current Limitations
+
+Actual historical bird records have not been included in the project. Scientific validation rules for band-size and status values require further client confirmation.
+
+## Dependencies
+
+- PHP 8 or higher
+- PDO MySQL
+- MySQL or compatible MariaDB
+- XAMPP for local development
+
+No additional Composer packages or JavaScript dependencies are required.
+
+## GitHub Repository
+
+https://github.com/hsesay9699/maps-sprint5
+
+## Future Improvements
+
+- Expand historical data management.
+- Develop reporting and visualization features.
+- Improve the user interface based on feedback.
+- Continue improving security and data validation.
